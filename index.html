@@ -80,6 +80,60 @@
 #monthly .month-card .pkg-top .tag{font-size:10px}
 #monthly .month-card{min-height:525px}
 @media(max-width:760px){#monthly .month-card{min-height:0}}
+
+/* Homepage motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero .subtitle,
+  .hero .entry {
+    animation: hero-enter 560ms cubic-bezier(.2,.65,.3,1) both;
+  }
+  .hero h1 { animation-delay: 70ms; }
+  .hero .subtitle { animation-delay: 130ms; }
+  .hero .entry { animation-delay: 180ms; }
+  .hero .entry + .entry { animation-delay: 240ms; }
+
+  @keyframes hero-enter {
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-header, .contact-layout > div:first-child {
+      animation: section-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes section-enter {
+      from { opacity: .65; translate: 0 10px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+
+  .entry-icon, .small-primary > span, .secondary-btn > span {
+    display: inline-block;
+    transition: translate 180ms ease;
+  }
+  .entry:is(:hover, :focus-visible) .entry-icon,
+  .secondary-btn:is(:hover, :focus-visible) > span {
+    translate: 2px -2px;
+  }
+  .small-primary:is(:hover, :focus-visible) > span {
+    translate: 3px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entry, .package-card, .month-card, .primary-btn, .small-primary {
+    transition: none !important;
+  }
+  .entry:hover, .package-card:hover, .month-card:hover,
+  .primary-btn:hover, .small-primary:hover {
+    transform: none !important;
+  }
+}
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="container head-inner"><a class="brand" href="#home" aria-label="Otter and Co homepage"><img src="/otter-logo.svg" alt="" width="41" height="41">Otter & Co.</a><nav class="desktop-nav" aria-label="Main navigation"><a href="#one-time">One-Time Ads</a><a href="#monthly">Monthly Marketing</a><a href="#calculator">Cost Calculator</a><a href="/page-audit.html">Free Audit</a><a href="#about">About</a></nav><a class="nav-cta" href="#contact">Get in touch <span aria-hidden="true">↗</span></a><button class="mobile-toggle" id="menuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation">☰</button></div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation"><a href="#home">Choose a service</a><a href="#one-time">One-Time Ads</a><a href="#monthly">Monthly Marketing</a><a href="#calculator">Cost Calculator</a><a href="/page-audit.html">Free Page Audit</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
